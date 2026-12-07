@@ -30,6 +30,10 @@ jobs:
 
       - name: Build debug APK
         run: |
+          if [ -f project.zip ]; then
+            echo "project.zip ditemukan, mengekstrak..."
+            unzip -q -o project.zip -d _extracted
+          fi
           SETTINGS=$(find . -maxdepth 3 -name settings.gradle.kts -not -path './.git/*' | head -n 1)
           if [ -z "$SETTINGS" ]; then
             echo "settings.gradle.kts tidak ditemukan di repo. Isi repo saat ini:"
